@@ -1,0 +1,35 @@
+{
+  "name": "gps-tracking-backend",
+  "version": "1.0.0",
+  "description": "Real-time GPS Tracking System - Backend",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node -e \"require('child_process').exec('npx kill-port 5000 2>/dev/null || true', () => require('child_process').spawn('node', ['src/server.js'], {stdio: 'inherit'}))\"",
+    "start-clean": "npx kill-port 5000 & node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test-driver": "node src/test-driver.js"
+  },
+  "keywords": [
+    "gps",
+    "tracking",
+    "socket.io",
+    "express"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@supabase/ssr": "^0.10.2",
+    "@supabase/supabase-js": "^2.104.1",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.1",
+    "nodemailer": "^8.0.6",
+    "pg": "^8.20.0",
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.8.3",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  }
+}
