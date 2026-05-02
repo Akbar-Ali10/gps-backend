@@ -537,7 +537,21 @@ const queries = {
             WHERE r.trip_id = t.id
             ORDER BY r.created_at DESC
             LIMIT 1
-          ) AS rating
+          ) AS rating,
+          (
+            SELECT ll.latitude
+            FROM location_logs ll
+            WHERE ll.trip_id = t.id
+            ORDER BY ll.created_at DESC
+            LIMIT 1
+          ) AS latest_latitude,
+          (
+            SELECT ll.longitude
+            FROM location_logs ll
+            WHERE ll.trip_id = t.id
+            ORDER BY ll.created_at DESC
+            LIMIT 1
+          ) AS latest_longitude
         FROM trips t
         LEFT JOIN drivers d ON t.driver_id = d.id
         LEFT JOIN drivers od ON t.offer_driver_id = od.id
